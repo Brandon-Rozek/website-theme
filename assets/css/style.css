@@ -3,7 +3,7 @@
 */
 :root {
   --bg-color: #faf9f6;
-  --acent-color: #5c3c2e;
+  --accent-color: #5c3c2e;
   --text-color: #020101;
   --text-font: 'IBM Plex Mono', sans-serif;
   --header-font: 'IBM Plex Mono', monospace;
@@ -33,7 +33,7 @@ a {
 }
 
 a .fa, a .fas, a .fab {
-  color: var(--acent-color);
+  color: var(--accent-color);
 }
 
 a:link, a:visited, a:hover, a:active {
@@ -79,7 +79,7 @@ h1, h2, h3, h4, h5, h6 {
 .header-top {
   padding: 0.25rem;
   padding-left: 3rem;
-  border-bottom: 1px dashed var(--acent-color);
+  border-bottom: 1px dashed var(--accent-color);
   font-size: 0.9rem;
   color: var(--header-color);
 }
@@ -259,7 +259,7 @@ h1, h2, h3, h4, h5, h6 {
 .bloglist-date {
   font-size: 1.75rem;
   font-weight: 600;
-  color: var(--acent-color);
+  color: var(--accent-color);
 }
 
 .bloglist {
@@ -341,16 +341,16 @@ main .e-content {
 }
 
 .e-content a:hover {
-  background-color: var(--acent-color);
-  /* box-shadow: inset 1000px 0 0 0 var(--acent-color); */
+  background-color: var(--accent-color);
+  /* box-shadow: inset 1000px 0 0 0 var(--accent-color); */
   color: white;
 }
 
 main .e-content h2 {
   padding-bottom: .3em;
   /* font-size: 1.5em; */
-  border-bottom: 1px solid var(--acent-color);
-  color: var(--acent-color);
+  border-bottom: 1px solid var(--accent-color);
+  color: var(--accent-color);
 }
 
 /*
@@ -460,11 +460,11 @@ main .e-content .toot-photos img {
   border: 1px solid var(--text-color); 
   padding: 5px; 
   border-radius: 0.5rem;
-  box-shadow: 5px 5px var(--acent-color);
+  box-shadow: 5px 5px var(--accent-color);
 }
 
 .reply-button:hover {
-  box-shadow: 2px 2px var(--acent-color);
+  box-shadow: 2px 2px var(--accent-color);
 }
 
 /*
