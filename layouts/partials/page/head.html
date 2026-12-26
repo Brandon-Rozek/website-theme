@@ -10,7 +10,7 @@
     {{- end -}}
   </title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="supported-color-schemes" content="light dark" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="author" content="{{ .Site.Params.Author }}" />
   <meta name="robots" content="index,follow" />
   <link rel="shortcut icon" type="image/x-icon" href="{{ .Site.BaseURL }}{{ .Site.Params.favicon }}">
@@ -41,18 +41,13 @@
   <!-- Immediately show background/text color to prevent flashing white -->
   <style>
   :root {
-    --bg-color: #faf9f6;
-    --text-color: #020101;
+    color-scheme: light dark;
+    --bg-color: light-dark(#faf9f6, #101010);
+    --text-color: light-dark(#020101, #8f8f8f);
   }
   body { 
     background-color: var(--bg-color);
     color: var(--text-color);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg-color: #0e0e0e;
-      --text-color: #8f8f8f;
-    }
   }
   </style>
   {{- $style := resources.Get "css/style.css" -}}
@@ -61,11 +56,6 @@
   {{- $syntaxHighlight := resources.Get "css/syntax-highlight.css" -}}
   {{ $css := slice $style $markdown $fontawesome $syntaxHighlight | resources.Concat "css/style.css" | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}">
-  
-  {{- $styleDark := resources.Get "css/style-dark.css" -}}
-  {{- $markdownDark := resources.Get "css/markdown-dark.css" -}}
-  {{ $cssDark := slice $styleDark $markdownDark | resources.Concat "css/style-dark.css" | resources.Minify | resources.Fingerprint }}
-  <link rel="stylesheet" href="{{ $cssDark.Permalink }}" media="(prefers-color-scheme: dark)" integrity="{{ $cssDark.Data.Integrity }}">
 
   <!-- custom css -->
   {{- range .Site.Params.custom_css -}}

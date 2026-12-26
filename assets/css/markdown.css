@@ -22,7 +22,7 @@ main .e-content h1 {
 
 main .e-content img {
   border-style: none;
-  box-shadow: 0px 3px 15px rgba(0,0,0,0.2);
+  box-shadow: 0px 3px 15px light-dark(rgba(0,0,0,0.2), transparent);
 }
 
 main .e-content code,
@@ -272,14 +272,14 @@ main .e-content hr {
   height: 0.2rem;
   padding: 0;
   margin: 24px 0;
-  background-color: #d2c9c9;
+  background-color: light-dark(#d2c9c9, #1e1b17);
   border: 0;
 }
 
 main .e-content blockquote {
   padding: 0 1em;
-  color: #6a737d;
-  border-left: 0.25em solid #dfe2e5;
+  color: light-dark(#6a737d, #958c82);
+  border-left: 0.25em solid light-dark(#dfe2e5, #201d1a);
 }
 
 main .e-content blockquote>:first-child {
@@ -322,7 +322,7 @@ main .e-content h3 .octicon-link,
 main .e-content h4 .octicon-link,
 main .e-content h5 .octicon-link,
 main .e-content h6 .octicon-link {
-  color: #1b1f23;
+  color: light-dark(#1b1f23, #e4e0dc);
   vertical-align: middle;
   visibility: hidden;
 }
@@ -348,13 +348,13 @@ main .e-content h6:hover .anchor .octicon-link {
 main .e-content h1 {
   padding-bottom: 0.3em;
   font-size: 2em;
-  border-bottom: 1px solid #c9c9c9;
+  border-bottom: 1px solid light-dark(#c9c9c9, #363636);
 }
 
 main .e-content h2 {
   padding-bottom: 0.3em;
   font-size: 1.5em;
-  border-bottom: 1px solid #c9c9c9;
+  border-bottom: 1px solid light-dark(#c9c9c9, #363636);
 }
 
 main .e-content h3 {
@@ -371,7 +371,7 @@ main .e-content h5 {
 
 main .e-content h6 {
   font-size: 0.85em;
-  color: #6a737d;
+  color: light-dark(#6a737d, #958c82);
 }
 
 main .e-content ul,
@@ -429,8 +429,8 @@ main .e-content table th {
 main .e-content table th,
 main .e-content table td {
   padding: 6px 13px;
-  border: 1px solid #c9c9c9;
-  background-color: #f6f6f6;
+  border: 1px solid light-dark(#c9c9c9, #363636);
+  background-color: light-dark(#f6f6f6, #090909);
 }
 
 main .e-content img {
@@ -439,7 +439,7 @@ main .e-content img {
   margin-right: auto;
   max-width: 100%;
   box-sizing: content-box;
-  background-color: #f6f6f6;
+  background-color: light-dark(#f6f6f6, #090909);
 }
 
 main .e-content img[align=right] {
@@ -454,7 +454,7 @@ main .e-content code {
   padding: 0.2em 0.4em;
   margin: 0;
   font-size: 85%;
-  background-color: #f6f6f6;
+  background-color: light-dark(#f6f6f6, #090909);
   border-radius: 3px;
 }
 
@@ -487,7 +487,7 @@ main .e-content pre {
   overflow: auto;
   font-size: 85%;
   line-height: 1.45;
-  background-color: #f6f6f6;
+  background-color: light-dark(#f6f6f6, #090909);
 }
 
 main .e-content pre code {
@@ -512,13 +512,13 @@ main .e-content kbd {
   padding: 3px 5px;
   font: 11px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
   line-height: 10px;
-  color: #444d56;
+  color: light-dark(#444d56, #bbb2a9);
   vertical-align: middle;
-  background-color: #fafbfc;
-  border: solid 1px #d1d5da;
-  border-bottom-color: #c6cbd1;
+  background-color: light-dark(#fafbfc, #050403);
+  border: solid 1px light-dark(#d1d5da, #2e2a25);
+  border-bottom-color: light-dark(#c6cbd1, #39342e);
   border-radius: 3px;
-  box-shadow: inset 0 -1px 0 #c6cbd1;
+  box-shadow: inset 0 -1px 0 light-dark(#c6cbd1, transparent);
 }
 
 main .e-content :checked+.radio-label {

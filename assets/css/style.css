@@ -2,12 +2,13 @@
 ** General
 */
 :root {
-  --bg-color: #faf9f6;
-  --accent-color: #5c3c2e;
-  --text-color: #020101;
+  color-scheme: light dark;
+  --bg-color: light-dark(#faf9f6, #101010);
+  --accent-color: light-dark(#5c3c2e, #7b5b4c);
+  --text-color: light-dark(#020101, #8f8f8f);
   --text-font: 'IBM Plex Mono', sans-serif;
   --header-font: 'IBM Plex Mono', monospace;
-  --header-color: black;
+  --header-color: light-dark(black, #dedede);
 }
 
 html, body {
@@ -25,6 +26,10 @@ html, body {
   line-height: 1.5;
   font-size: 16px;
   word-wrap: break-word;
+}
+
+body {
+  background-image: light-dark(none, url(/img/winter-dark.png));
 }
 
 a {
@@ -77,11 +82,13 @@ h1, h2, h3, h4, h5, h6 {
 /* Topbar Header */
 
 .header-top {
+  position: relative;
   padding: 0.25rem;
   padding-left: 3rem;
   border-bottom: 1px dashed var(--accent-color);
   font-size: 0.9rem;
   color: var(--header-color);
+  background-color: light-dark(transparent, #232323);
 }
 
 .header-top a { color: var(--header-color); }
@@ -117,6 +124,102 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* END HEADER */
+
+/*
+** THEME TOGGLE
+*/
+
+:root:has(#theme-light:checked) { color-scheme: light; }
+:root:has(#theme-dark:checked) { color-scheme: dark; }
+
+.theme-toggle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  color: var(--header-color);
+}
+
+/* Centered on the dashed rule */
+.header-top .theme-toggle {
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: -0.5px;
+  transform: translate(-50%, 50%);
+}
+
+.theme-toggle-option {
+  position: relative;
+  padding: 0.5rem 0.3rem;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.theme-toggle-option input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-toggle-option svg {
+  position: relative;
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  opacity: 0.4;
+}
+
+.theme-toggle-option input:checked + svg,
+.theme-toggle-option:hover svg {
+  opacity: 1;
+}
+
+.theme-toggle-option input:focus-visible + svg {
+  outline: 1px dashed var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* Hide the dashed rule behind each mark */
+.header-top .theme-toggle-option::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: 50%;
+  width: calc(100% + 2px);
+  height: 2px;
+  transform: translateX(-50%);
+  background-color: light-dark(var(--bg-color), #232323);
+}
+
+/* Increase tap target */
+@media (pointer: coarse), (max-width: 550px) {
+  .theme-toggle {
+    top: 0;
+    right: 0;
+  }
+  .theme-toggle-option { padding: 0.375rem 0.75rem; }
+  .theme-toggle-option svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .theme-toggle-option::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 0.75rem;
+  }
+  .header-top .theme-toggle-option::before { width: 1.625rem; }
+}
+
+/* END THEME TOGGLE */
 
 /*
 ** NAVIGATION
@@ -156,14 +259,14 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 15px;
   outline: 0;
   /* font-size: 15px; */
-  color: #707070;
-  background-color:#f6f6f6;
-  border: solid 1px #c9c9c9;
+  color: light-dark(#707070, #8f8f8f);
+  background-color: light-dark(#f6f6f6, #363636);
+  border: solid 1px light-dark(#c9c9c9, #363636);
   box-sizing: border-box;
 }
 
 #searchBox #searchBoxInput::placeholder {
-  color: #c9c9c9;
+  color: light-dark(#c9c9c9, #363636);
 }
 
 #searchBox #searchBoxIcon {
@@ -184,8 +287,8 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   right: 0;
   padding: 5px;
-  background-color:#f6f6f6;
-  border: solid 1px #c9c9c9;
+  background-color: light-dark(#f6f6f6, #363636);
+  border: solid 1px light-dark(#c9c9c9, #363636);
   border-radius: 5px;
   text-align: left;
   box-sizing: border-box;
@@ -205,7 +308,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #searchResults mark {
-  background-color: #dddfdf;
+  background-color: light-dark(#dddfdf, #222020);
 }
 
 /* END SEARCH */
@@ -298,7 +401,7 @@ h1, h2, h3, h4, h5, h6 {
 .bloglist hr.separator {
   width: 10px;
   margin: 30px auto;
-  border: solid 2 px #c9c9c9;
+  border: solid 1px light-dark(gray, #363636);
 }
 
 /*
