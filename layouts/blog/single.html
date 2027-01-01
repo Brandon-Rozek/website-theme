@@ -20,11 +20,7 @@
 
   <div class="noprint" style="text-align: left;">
     <p>Have any questions or want to chat: <a href='mailto:{{ .Site.Params.email }}?subject=Re: "{{ .Title }}"' class="reply-button"><i class="fa fa-paper-plane" style="margin-right: 0.5rem;"></i>Reply via Email</a></p>
-    <p>Enjoyed this post?</p>
-    <ul style="list-style: none;">
-      {{ partial "hooks/article-links.html" . }}
-      <li>{{ partial "article/share.html" . }}</li>
-    </ul>
+    <p>Enjoyed this post? {{ partial "hooks/article-links.html" . }}</p>
     {{ partial "hooks/article-end.html" . }}
     {{ partial "article/webmentions.html" . }}
   </div>
