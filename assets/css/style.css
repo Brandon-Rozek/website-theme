@@ -29,7 +29,7 @@ html, body {
 }
 
 body {
-  background-image: light-dark(none, url(/img/winter-dark.png));
+  background-image: light-dark(url(/img/winter.svg), url(/img/winter-dark.svg));
 }
 
 a {
@@ -88,7 +88,7 @@ h1, h2, h3, h4, h5, h6 {
   border-bottom: 1px dashed var(--accent-color);
   font-size: 0.9rem;
   color: var(--header-color);
-  background-color: light-dark(transparent, #232323);
+  background-color: light-dark(var(--bg-color), #232323);
 }
 
 .header-top a { color: var(--header-color); }
